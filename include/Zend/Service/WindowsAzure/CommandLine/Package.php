@@ -167,7 +167,7 @@ class Zend_Service_WindowsAzure_CommandLine_Package
 		if ($runDevFabric) {
 			$args[] = '/copyOnly';
 		}
-		passthru($command . ' ' . implode(' ', $args));
+		passthru($command . ' ' . implode(' ', array_map('escapeshellarg', $args)));
 
 		// Can we copy a configuration file?
 		$serviceConfigurationFile = $path . '/ServiceConfiguration.cscfg';
@@ -180,7 +180,7 @@ class Zend_Service_WindowsAzure_CommandLine_Package
 		if ($runDevFabric) {
 			passthru($csrun . ' /devstore:start /devfabric:start');
 			passthru($csrun . ' /removeAll');
-			passthru($csrun . ' /run:"' . $packageOut . ';' . $serviceConfigurationFileOut . '" /launchBrowser');
+			passthru($csrun . ' /run:' . escapeshellarg($packageOut . ';' . $serviceConfigurationFileOut) . ' /launchBrowser');
 		}
 	}
 
